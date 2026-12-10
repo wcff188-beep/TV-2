@@ -402,7 +402,7 @@ input[type=range]{
 
   <section id="s-sav">
     <label>Sinkronisasi Google Apps (Google Sheets / Drive Web App)</label>
-    <input type="text" id="gasUrl" placeholder="https://script.google.com/macros/s/AKfycbyuWglIaxlPDSYzF4rXAYXT1T_pYMwS5U-46s5h3romT7YZCWjXBiFrlccTYthXoTjxNw/exec">
+    <input type="text" id="gasUrl" placeholder="Tempel URL Web App Google Apps Script (https://script.google.com/...)">
     <div class="r"><button id="gasSave">Simpan ke Google</button><button id="gasLoad">Muat dari Google</button></div>
     <p class="s">Poster & proyek yang disimpan ke Google Apps akan otomatis muncul di semua perangkat (HP/Laptop) yang memakai URL ini.</p>
     <hr style="border:0;border-top:1px solid var(--ln);margin:10px 0">
@@ -4397,7 +4397,7 @@ async function loadProj(p){
   (p.chars||[]).filter(c=>photos[c.pid]).forEach(c=>{chars.push(c);mk(c);uid=Math.max(uid,c.id+1)});
   undo=[];redo=[];applyS(true);setQ();renderList();syncEd();setMode(mode);
 }
-const DEFAULT_GAS_URL='';
+const DEFAULT_GAS_URL='https://script.google.com/macros/s/AKfycbyuWglIaxlPDSYzF4rXAYXT1T_pYMwS5U-46s5h3romT7YZCWjXBiFrlccTYthXoTjxNw/exec';
 function getGasUrl(){
   const inp=$('#gasUrl');
   const u=(inp&&inp.value.trim())||localStorage.getItem('GCH_GAS_URL')||DEFAULT_GAS_URL;
